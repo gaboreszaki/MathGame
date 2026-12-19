@@ -13,9 +13,11 @@ namespace App\Controllers\Operators;
  *
  * @author mrgab
  */
-class CalcAdd implements \App\Interfaces\OperatorInterface {
+class CalcAdd implements \App\Interfaces\OperatorInterface
+{
 
-    public function run($number, $result) {
+    public function run($number, $result)
+    {
         return $result + $number;
     }
 }

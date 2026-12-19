@@ -11,27 +11,27 @@
  *
  * @author mrgab
  */
-class gameDificultyTest extends PHPUnit\Framework\TestCase {
+class gameDificultyTest extends PHPUnit\Framework\TestCase
+{
 
 
-
-    public function testDifArray() {
+    public function testDifArray()
+    {
 
         //// i want to get back an array
         $this_instance = new \App\Controllers\OldGameControllers\GameController;
         $difficulty = $this_instance->availableDificultyLevels;
 
         $this->assertCount(5, $difficulty);
-        $this->assertContainsOnly( 'string', $difficulty);
-
+        $this->assertContainsOnly('string', $difficulty);
 
 
     }
 
 
 
-        /** @depends testDifArray */
-        public function testGameCanSetDificulty() {
+    public function testGameCanSetDifficulty()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameController;
 
@@ -58,11 +58,7 @@ class gameDificultyTest extends PHPUnit\Framework\TestCase {
         $this->assertFalse($this_instance->setGameDificulty('ULTRA'));
 
 
-
     }
-
-
-
 
 
 }

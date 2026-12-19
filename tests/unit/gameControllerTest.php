@@ -11,9 +11,11 @@
  *
  * @author mrgab
  */
-class gameControllerTest extends PHPUnit\Framework\TestCase {
+class gameControllerTest extends PHPUnit\Framework\TestCase
+{
 
-    public function testGameControllerParams() {
+    public function testGameControllerParams()
+    {
 
         $gameController = new \App\Controllers\OldGameControllers\GameController();
 
@@ -24,11 +26,12 @@ class gameControllerTest extends PHPUnit\Framework\TestCase {
         $this->assertObjectHasProperty('max_num', $gameController);
         $this->assertObjectHasProperty('operation', $gameController);
 
-        $this->assertObjectHasProperty('operationsList',$gameController);
+        $this->assertObjectHasProperty('operationsList', $gameController);
         $this->assertObjectHasProperty('equationList', $gameController);
     }
 
-    public function testGameSetupDataMatrix() {
+    public function testGameSetupDataMatrix()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameController;
 
@@ -43,7 +46,8 @@ class gameControllerTest extends PHPUnit\Framework\TestCase {
         $this->assertArrayHasKey('Fin', $this_game);        /// 5 -> Fin
     }
 
-    public function testGameStart() {
+    public function testGameStart()
+    {
         $this_instance = new \App\Controllers\OldGameControllers\GameController;
         $this->assertTrue($this_instance->startGame());
     }

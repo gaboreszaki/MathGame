@@ -13,6 +13,7 @@ namespace App\Interfaces;
  *
  * @author mrgab
  */
-interface OperatorInterface  {
-    public function run($number, $result) ;
+interface OperatorInterface
+{
+    public function run($number, $result);
 }

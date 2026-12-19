@@ -10,9 +10,9 @@ class GameController
 
 
     public object $difficulty;
+    public object $formated;
     private object $formula;
     private string $selectedForX;
-    public object $formated;
 
     public function __construct()
     {
@@ -30,7 +30,7 @@ class GameController
                 $operators = ['add', 'sub', 'mul', 'div'];
                 $min_number = 100;
                 $max_number = 9999;
-                $selectable_for_x   = ['result'];
+                $selectable_for_x = ['result'];
                 break;
             case 'hard':
                 $operators = ['add', 'sub', 'mul'];
@@ -51,7 +51,7 @@ class GameController
                 $operators = ['add', 'sub'];
                 $min_number = 100;
                 $max_number = 10000;
-                $selectable_for_x = ['component_a', 'component_b',  'result'];
+                $selectable_for_x = ['component_a', 'component_b', 'result'];
                 break;
         }
 
@@ -111,6 +111,11 @@ class GameController
 
     }
 
+    public function isSelected($searchedPart): bool
+    {
+        return $this->selectedForX == $searchedPart;
+    }
+
     public function setupFormated()
     {
 
@@ -131,11 +136,6 @@ class GameController
 
         $this->formated = (object)compact('getQuestion', 'getAnswer', 'getOriginalFormula');
 
-    }
-
-    public function isSelected($searchedPart): bool
-    {
-        return $this->selectedForX == $searchedPart;
     }
 
 
