@@ -17,8 +17,13 @@ use Exception;
  *
  * @author mrgab
  */
-class GameController {
+class GameController
+{
 
+    public static $operationsList = array("CalcAdd", "CalcSub", "CalcDiv", "CalcMul");
+    private static $equationList = array("One", "Two", "Ope");
+    private static $show_original_equation = FALSE;
+    public $availableDificultyLevels = array("easy", "medium", "hard", "nerd", "ultra");
     private $the_answer;
     private $the_question;
     private $param_one;
@@ -27,12 +32,9 @@ class GameController {
     private $max_num;
     private $operation;
     private $this_game_difficulty;
-    public $availableDificultyLevels = array("easy", "medium", "hard", "nerd", "ultra");
-    public static $operationsList = array("CalcAdd", "CalcSub", "CalcDiv", "CalcMul");
-    private static $equationList = array("One", "Two", "Ope");
-    private static $show_original_equation = FALSE;
 
-    public function startGame() {
+    public function startGame()
+    {
 
         ////
         $this_game = $this->setupGame();
@@ -66,125 +68,19 @@ class GameController {
         $this->the_question = $the_other_parts;
 
 
-
         return TRUE;
     }
 
-    public function setGameDificulty(string $newDif) {
-
-        $clear_dif = trim($newDif);
-
-        if (in_array($clear_dif, $this->availableDificultyLevels)) {
-            $this->this_game_difficulty = $clear_dif;
-            return TRUE;
-        } else {
-            return FALSE;
-        }
-    }
-    public function getGameDificulty() {
-        return $this->this_game_difficulty;
-    }
-
-    public function setupGame() {
+    public function setupGame()
+    {
 
         $this->setDefaults();
-        $this_game = (array) $this->compose_the_game();
+        $this_game = (array)$this->compose_the_game();
         return $this_game;
     }
 
-    public function getAnswer() {
-        return $this->the_answer;
-    }
-
-    public function genRandom() {
-        return (rand($this->min_num, $this->max_num));
-    }
-
-    public function genOperation() {
-
-
-
-
-
-
-        switch ($this->this_game_difficulty) {
-            case "easy":
-                $min = 0;
-                $max = 1;
-                break;
-            case "medium":
-                $min = 2;
-                $max = 3;
-                break;
-            default:
-                $min = 0;
-                $max = 3;
-                break;
-
-        }
-
-            $my_rand_operation_pick = rand($min, $max);
-            return (string) self::$operationsList[$my_rand_operation_pick];
-
-
-
-
-
-    }
-
-    public function converseOperation(string $var) {
-
-        switch ($var) {
-            case 'CalcAdd':
-                return (string) " + ";
-            case 'CalcDiv':
-                return (string) " / ";
-            case 'CalcMul':
-                return (string) " * ";
-            case 'CalcSub':
-                return (string) " - ";
-
-            default:
-                $msg = "Something bad happend at converse the operation $var";
-                throw new Exception($msg);
-        }
-    }
-
-    public function compose_the_game() {
-
-        $calculator = new OldGameControllers\GameCalculator;
-
-        // calculate the answer
-        $set_op_str = (string) "\\App\\Controllers\\{$this->operation}";
-
-        ///// This is the first number of equation so add it to null to prevent fails with multiplies
-
-        $calculator->setOperation(new Operators\CalcAdd);
-        $calculator->calculation($this->param_one);
-
-        $calculator->setOperation(new $set_op_str);
-        $calculator->calculation($this->param_two);
-
-        $final_result = $calculator->getResult();
-
-        if (self::$show_original_equation) {
-            echo "{$this->param_one} {$this->converseOperation($this->operation)} {$this->param_two} = {$calculator->getResult()}";
-        }
-
-        $dataMatrix = array(
-            "One" => $this->param_one,
-            "Two" => $this->param_two,
-            "Ope" => $this->operation,
-            "Fin" => $final_result,
-        );
-
-        return $dataMatrix;
-    }
-
-    public function setDefaults() {
-
-
-
+    public function setDefaults()
+    {
 
 
         switch ($this->this_game_difficulty) {
@@ -240,7 +136,108 @@ class GameController {
         }
     }
 
-    public function show_the_question() {
+    public function genRandom()
+    {
+        return (rand($this->min_num, $this->max_num));
+    }
+
+    public function genOperation()
+    {
+
+
+        switch ($this->this_game_difficulty) {
+            case "easy":
+                $min = 0;
+                $max = 1;
+                break;
+            case "medium":
+                $min = 2;
+                $max = 3;
+                break;
+            default:
+                $min = 0;
+                $max = 3;
+                break;
+
+        }
+
+        $my_rand_operation_pick = rand($min, $max);
+        return (string)self::$operationsList[$my_rand_operation_pick];
+
+
+    }
+
+    public function compose_the_game()
+    {
+
+        $calculator = new OldGameControllers\GameCalculator;
+
+        // calculate the answer
+        $set_op_str = (string)"\\App\\Controllers\\Operators\\{$this->operation}";
+
+        ///// This is the first number of equation so add it to null to prevent fails with multiplies
+
+        $calculator->setOperation(new Operators\CalcAdd);
+        $calculator->calculation($this->param_one);
+
+        $calculator->setOperation(new $set_op_str);
+        $calculator->calculation($this->param_two);
+
+        $final_result = $calculator->getResult();
+
+        if (self::$show_original_equation) {
+            echo "{$this->param_one} {$this->converseOperation($this->operation)} {$this->param_two} = {$calculator->getResult()}";
+        }
+
+        $dataMatrix = array("One" => $this->param_one, "Two" => $this->param_two, "Ope" => $this->operation, "Fin" => $final_result,);
+
+        return $dataMatrix;
+    }
+
+    public function converseOperation(string $var)
+    {
+
+        switch ($var) {
+            case 'CalcAdd':
+                return (string)" + ";
+            case 'CalcDiv':
+                return (string)" / ";
+            case 'CalcMul':
+                return (string)" * ";
+            case 'CalcSub':
+                return (string)" - ";
+
+            default:
+                $msg = "Something bad happend at converse the operation $var";
+                throw new Exception($msg);
+        }
+    }
+
+    public function setGameDificulty(string $newDif)
+    {
+
+        $clear_dif = trim($newDif);
+
+        if (in_array($clear_dif, $this->availableDificultyLevels)) {
+            $this->this_game_difficulty = $clear_dif;
+            return TRUE;
+        } else {
+            return FALSE;
+        }
+    }
+
+    public function getGameDificulty()
+    {
+        return $this->this_game_difficulty;
+    }
+
+    public function getAnswer()
+    {
+        return $this->the_answer;
+    }
+
+    public function show_the_question()
+    {
 
         return ($this->the_question);
     }

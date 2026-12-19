@@ -11,27 +11,31 @@
  *
  * @author mrgab
  */
-class gameAgeTest extends PHPUnit\Framework\TestCase {
+class gameAgeTest extends PHPUnit\Framework\TestCase
+{
 
 
-    public function testAssertEmptyAge() {
+    public function testAssertEmptyAge()
+    {
         $this_instance = new \App\Controllers\OldGameControllers\GameUserAge;
 
         $this->assertEmpty($this_instance->getUserAge());
     }
 
-    public function testSetAgeAssertTrue() {
+    public function testSetAgeAssertTrue()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameUserAge;
 
-
-        $this->assertTrue($this_instance->setUserAge(14));
+        $result = $this_instance->setUserAge(14);
+        $this->assertTrue($result);
         $this->assertEquals(14, $this_instance->getUserAge());
 
 
     }
 
-        public function testSetAgeAssertFalse() {
+    public function testSetAgeAssertFalse()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameUserAge;
 

@@ -1,8 +1,9 @@
 <?php
+
 namespace App\Controllers\OldGameControllers;
 
-use App\Controllers\Exception;
 use App\Interfaces\OperatorInterface;
+use Exception;
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -15,28 +16,32 @@ use App\Interfaces\OperatorInterface;
  *
  * @author mrgab
  */
-class GameCalculator {
+class GameCalculator
+{
     protected $result;
     protected $operation;
 
-    public function setOperation(OperatorInterface $operation) {
+    public function setOperation(OperatorInterface $operation)
+    {
         $this->operation = $operation;
         return $this;
     }
 
-    public function calculation() {
-    foreach (func_get_args() as $number) {
+    public function calculation()
+    {
+        foreach (func_get_args() as $number) {
             if (is_int($number)) {
                 $this->result = $this->operation->run($number, $this->result);
             } else {
-               $error = 'Number test fail, please advise      -  THIS IS NOT INT -';
+                $error = 'Number test fail, please advise      -  THIS IS NOT INT -';
                 throw new Exception($error);
             }
         }
-    return $this;
+        return $this;
     }
 
-    public function getResult() {
+    public function getResult()
+    {
         return $this->result;
     }
 }

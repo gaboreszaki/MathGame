@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Controllers\OldGameControllers;
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -11,20 +12,23 @@ namespace App\Controllers\OldGameControllers;
  *
  * @author mrgab
  */
-class GameUserAge {
+class GameUserAge
+{
 
     public $UserAge;
 
-    public function setUserAge($param) {
+    public function getUserAge():int|null
+    {
+        return $this->UserAge;
+    }
+
+    public function setUserAge($param)
+    {
         if ($param > 0 && $param < 99 && is_int($param) && filter_var($param, FILTER_VALIDATE_FLOAT)) {
             $this->UserAge = $param;
             return TRUE;
         } else {
             return FALSE;
         }
-    }
-
-    public function getUserAge() {
-        return $this->UserAge;
     }
 }

@@ -8,7 +8,7 @@ session_start();
 
 if (!isset($_SESSION['show_disclaimer'])) {
     $_SESSION['show_disclaimer'] = true;
-}else{
+} else {
     $_SESSION['show_disclaimer'] = false;
 }
 
@@ -24,7 +24,6 @@ $game->start();
 
 $parsedown = new Parsedown();
 $file = file_get_contents('./policies/cookie_and_privacy_policies.md', true);
-
 
 
 ?>
@@ -47,16 +46,16 @@ $file = file_get_contents('./policies/cookie_and_privacy_policies.md', true);
     <div class="row">
         <div class="col-sm-12 col-md-6 offset-md-3 my-5 mb-3 text-center">
 
-            <?php if ($_SESSION['show_disclaimer']) {?>
-            <div class="alert alert-warning alert-dismissible fade show text-start" role="alert">
-                <strong>Disclaimer:</strong> <br> This mini-game is currently under development and is provided in its
-                present, usable state. Please be aware that the game may contain bugs, incomplete features, or other
-                issues as it is still being refined. Your feedback is valuable and will help improve the final version.
-                By using this game, you acknowledge that it is not the finished product and that any issues encountered
-                are part of the ongoing development process.
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-            </div>
-            <?php }?>
+            <?php if ($_SESSION['show_disclaimer']) { ?>
+                <div class="alert alert-warning alert-dismissible fade show text-start" role="alert">
+                    <strong>Disclaimer:</strong> <br> This mini-game is currently under development and is provided in its
+                    present, usable state. Please be aware that the game may contain bugs, incomplete features, or other
+                    issues as it is still being refined. Your feedback is valuable and will help improve the final version.
+                    By using this game, you acknowledge that it is not the finished product and that any issues encountered
+                    are part of the ongoing development process.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            <?php } ?>
 
             <img src="dist/images/nws-math-game-logo.png" alt="Math Game" class="img img-fluid">
 
@@ -162,16 +161,15 @@ $file = file_get_contents('./policies/cookie_and_privacy_policies.md', true);
             <div class="btn-group">
 
 
-            <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                Cookie and Privacy Policy
-            </button>
-            <a href="https://github.com/gaboreszaki/MathGame" class="btn btn-link" target="_blank">GitHub</a>
+                <button type="button" class="btn btn-link" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                    Cookie and Privacy Policy
+                </button>
+                <a href="https://github.com/gaboreszaki/MathGame" class="btn btn-link" target="_blank">GitHub</a>
             </div>
         </div>
 
     </div>
 </div>
-
 
 
 <!-- Modal -->

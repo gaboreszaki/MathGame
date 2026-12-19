@@ -11,10 +11,12 @@
  *
  * @author mrgab
  */
-class gameCalulatorTest extends PHPUnit\Framework\TestCase{
+class gameCalulatorTest extends PHPUnit\Framework\TestCase
+{
 
 
-    public function testGameCalculatorAssertFailForRequestEmptyResults() {
+    public function testGameCalculatorAssertFailForRequestEmptyResults()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
@@ -24,21 +26,22 @@ class gameCalulatorTest extends PHPUnit\Framework\TestCase{
     }
 
 
-        public function testGameCalculatorToAdd() {
+    public function testGameCalculatorToAdd()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
         $this_instance->setOperation(new \App\Controllers\Operators\CalcAdd);
-        $this_instance->calculation(2,2,2);
+        $this_instance->calculation(2, 2, 2);
         $result = $this_instance->getResult();
 
         $this->assertEquals($result, 6);
 
 
-
-
     }
-        public function testGameCalculatorToSubstruct() {
+
+    public function testGameCalculatorToSubstruct()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
@@ -53,7 +56,8 @@ class gameCalulatorTest extends PHPUnit\Framework\TestCase{
 
     }
 
-        public function testGameCalculatorToDivine() {
+    public function testGameCalculatorToDivine()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
@@ -67,7 +71,9 @@ class gameCalulatorTest extends PHPUnit\Framework\TestCase{
         $this->assertEquals($result, 2);
 
     }
-        public function testGameCalculatorToMultiply() {
+
+    public function testGameCalculatorToMultiply()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
@@ -83,7 +89,8 @@ class gameCalulatorTest extends PHPUnit\Framework\TestCase{
     }
 
 
-        public function testGameCalculatorAllTogeather() {
+    public function testGameCalculatorAllTogeather()
+    {
 
         $this_instance = new \App\Controllers\OldGameControllers\GameCalculator;
 
